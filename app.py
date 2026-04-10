@@ -9,8 +9,10 @@ app = Flask(__name__)
 # Generate a random secret for development so it doesn't crash if unset
 app.secret_key = os.environ.get('SECRET_KEY', os.urandom(24))
 
+DB_PATH = '/tmp/houses.db' if os.environ.get('VERCEL') else 'houses.db'
+
 def init_db():
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
 
     c.execute('''CREATE TABLE IF NOT EXISTS users (
@@ -53,7 +55,7 @@ def login_required(f):
 
 @app.route('/')
 def home():
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM houses LIMIT 4")
     houses = c.fetchall()
@@ -67,7 +69,7 @@ def home():
 
 @app.route('/property/<int:house_id>')
 def property_detail(house_id):
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM houses WHERE id=?", (house_id,))
     house = c.fetchone()
@@ -86,7 +88,7 @@ def search():
     query = request.args.get('q', '')
     type_filter = request.args.get('type', '')
     
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     
     sql = "SELECT * FROM houses WHERE (name LIKE ? OR description LIKE ?)"
@@ -122,7 +124,7 @@ def login():
             flash('Credentials required.', 'error')
             return render_template('login.html')
 
-        conn = sqlite3.connect('houses.db')
+        conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
         c.execute("SELECT * FROM users WHERE username=?", (username,))
         user = c.fetchone()
@@ -151,7 +153,7 @@ def register():
             flash('Security block must be at least 6 characters.', 'error')
             return render_template('register.html')
 
-        conn = sqlite3.connect('houses.db')
+        conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
         try:
             c.execute("INSERT INTO users (username, password) VALUES (?,?)",
@@ -176,7 +178,7 @@ def logout():
 @app.route('/profile')
 @login_required
 def profile():
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM houses WHERE user_id=?", (session['user_id'],))
     houses = c.fetchall()
@@ -198,7 +200,7 @@ def add_house():
     
     date_listed = datetime.now().strftime("%Y-%m-%d")
 
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("""INSERT INTO houses 
                  (name, price, image, type, description, bedrooms, bathrooms, sqft, agent_name, date_listed, user_id) 
@@ -213,7 +215,7 @@ def add_house():
 @app.route('/edit/<int:house_id>', methods=['GET','POST'])
 @login_required
 def edit_house(house_id):
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM houses WHERE id=?", (house_id,))
     house = c.fetchone()
@@ -249,7 +251,7 @@ def edit_house(house_id):
 @app.route('/delete/<int:house_id>')
 @login_required
 def delete_house(house_id):
-    conn = sqlite3.connect('houses.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("DELETE FROM houses WHERE id=? AND user_id=?", (house_id, session['user_id']))
     conn.commit()
