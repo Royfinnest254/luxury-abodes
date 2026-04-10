@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+.detail-hero {
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+}
+
+.detail-container {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 80px;
+}
+
+.meta-header {
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--color-grey-mid);
+    padding-bottom: 40px;
+}
+
+.prop-type {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-taupe);
+    margin-bottom: 15px;
+}
+
+.prop-title {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.prop-price {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: var(--color-black);
+}
+
+.prop-features {
+    display: flex;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature-num {
+    font-size: 24px;
+    font-family: var(--font-serif);
+    margin-bottom: 5px;
+}
+
+.feature-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-grey-dark);
+}
+
+.prop-description {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.8;
+}
+
+/* Sidebar */
+.agent-sidebar {
+    position: sticky;
+    top: 120px;
+}
+
+.agent-card {
+    background: var(--color-grey-light);
+    padding: 40px;
+    text-align: center;
+    border: 1px solid var(--color-grey-mid);
+}
+
+.agent-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+}
+
+.agent-name {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.agent-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-taupe);
+    margin-bottom: 30px;
+}
+
+/* Similar Properties */
+.similar-section {
+    max-width: 1400px;
+    margin: 100px auto;
+    padding: 0 60px;
+}
+
+.similar-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .detail-container { grid-template-columns: 1fr; }
+    .agent-sidebar { position: static; margin-top: 40px; }
+    .similar-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 768px) {
+    .detail-container { padding: 0 20px; margin: 40px auto; }
+    .prop-title { font-size: 32px; }
+    .prop-features { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .similar-section { padding: 0 20px; margin: 60px auto; }
+    .similar-grid { grid-template-columns: 1fr !important; }
+    .detail-hero { height: 50vh; }
+}
+{% endblock %}
+
+{% block content %}
+<img src="{{ house[3] }}" alt="{{ house[1] }}" class="detail-hero">
+
+<div class="detail-container">
+    <div>
+        <div class="meta-header">
+            <div class="prop-type">{{ house[4] }} • Listed on {{ house[10] }}</div>
+            <h1 class="prop-title">{{ house[1] }}</h1>
+            <div class="prop-price">${{ "{:,}".format(house[2]|float) if house[2].replace('.','',1).isdigit() else house[2] }}</div>
+        </div>
+
+        <div class="prop-features">
+            <div class="feature">
+                <div class="feature-num">{{ house[6] }}</div>
+                <div class="feature-label">Beds</div>
+            </div>
+            <div class="feature">
+                <div class="feature-num">{{ house[7] }}</div>
+                <div class="feature-label">Baths</div>
+            </div>
+            <div class="feature">
+                <div class="feature-num">{{ "{:,}".format(house[8]) if house[8] else "N/A" }}</div>
+                <div class="feature-label">Sq. Ft.</div>
+            </div>
+        </div>
+
+        <div class="prop-description">
+            <p>{{ house[5] }}</p>
+            <p style="margin-top: 20px;">This extraordinary property offers the pinnacle of East African luxury living. Every detail has been meticulously selected and quality crafted. Enjoy panoramic views, ultimate privacy, and world-class amenities right in the comfort of your sanctuary.</p>
+        </div>
+    </div>
+    
+    <div class="agent-sidebar">
+        <div class="agent-card">
+            <div class="agent-title">Listed By</div>
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agent" class="agent-photo">
+            <div class="agent-name">{{ house[9] }}</div>
+            <div class="agent-title">Premier Director</div>
+            
+            <a href="/contact" class="btn-primary" style="width: 100%; margin-bottom: 15px;">Book a Viewing</a>
+            <a href="mailto:contact@luxuryabodes.ke" class="btn-outline" style="width: 100%;">Email Agent</a>
+        </div>
+    </div>
+</div>
+
+{% if similar_houses %}
+<div class="similar-section">
+    <div class="similar-header">
+        <h2 style="font-size: 32px;">Similar Properties</h2>
+    </div>
+    
+    <div class="similar-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+        {% for shouse in similar_houses %}
+        <a href="/property/{{ shouse[0] }}" style="text-decoration: none; color: var(--color-black);">
+            <div style="overflow: hidden; margin-bottom: 15px;">
+                <img src="{{ shouse[3] }}" alt="{{ shouse[1] }}" style="width: 100%; height: 250px; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--color-taupe); margin-bottom: 5px;">{{ shouse[4] }}</div>
+            <h3 style="font-family: var(--font-serif); font-size: 18px; margin-bottom: 5px;">{{ shouse[1] }}</h3>
+            <div style="font-size: 14px;">${{ "{:,}".format(shouse[2]|float) if shouse[2].replace('.','',1).isdigit() else shouse[2] }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

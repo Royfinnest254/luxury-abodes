@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+/* Homepage specific styles */
+.hero {
+    height: 85vh;
+    background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--color-white);
+    text-align: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(17, 17, 17, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 40px;
+}
+
+.hero-title {
+    font-size: 64px;
+    color: var(--color-white);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.search-bar {
+    background: var(--color-white);
+    display: flex;
+    padding: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-bar input {
+    border: none;
+    padding: 10px 20px;
+    flex: 1;
+}
+
+/* Stats */
+.stats-section {
+    background: var(--color-grey-light);
+    padding: 60px 0;
+    border-bottom: 1px solid var(--color-grey-mid);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    color: var(--color-taupe);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-grey-dark);
+}
+
+/* Sections */
+.section {
+    padding: 120px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--color-taupe);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Property Grid */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+}
+
+.property-card {
+    text-decoration: none;
+    color: var(--color-black);
+    display: block;
+}
+
+.property-img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    margin-bottom: 24px;
+    transition: transform 0.6s ease;
+}
+
+.property-img-wrapper {
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.property-card:hover .property-img {
+    transform: scale(1.05);
+}
+
+.property-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.property-type {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-taupe);
+}
+
+.property-price {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.property-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+}
+
+/* Categories */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.category-card {
+    background: var(--color-grey-light);
+    text-align: center;
+    padding: 60px 30px;
+    text-decoration: none;
+    color: var(--color-black);
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.category-card:hover {
+    border-color: var(--color-taupe);
+    background: var(--color-white);
+}
+
+.cat-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* How it works */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    text-align: center;
+}
+
+.process-step {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.process-desc {
+    color: var(--color-grey-dark);
+    font-size: 14px;
+}
+
+.process-num {
+    font-size: 13px;
+    color: var(--color-taupe);
+    margin-bottom: 20px;
+}
+
+/* Testimonials */
+.testimonials-section {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 120px 60px;
+}
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.test-card {
+    border-left: 1px solid #333;
+    padding-left: 30px;
+}
+
+.test-quote {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 30px;
+    color: var(--color-grey-mid);
+}
+
+.test-author {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-taupe);
+}
+
+/* Newsletter */
+.newsletter {
+    background: var(--color-grey-light);
+    text-align: center;
+    padding: 100px 60px;
+}
+
+.newsletter-form {
+    max-width: 500px;
+    margin: 40px auto 0;
+    display: flex;
+}
+.newsletter-form input {
+    border-bottom: 1px solid var(--color-black);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: 1fr; gap: 40px; }
+    .test-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+    .hero { height: auto; padding: 100px 0; }
+    .hero-title { font-size: 36px; }
+    .hero-content { padding: 0 20px; }
+    .section { padding: 60px 20px; }
+    .properties-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 60px 20px; }
+    .search-bar { flex-direction: column; }
+    .search-bar input { margin-bottom: 10px; }
+    .stats-section { padding: 40px 20px; }
+    .testimonials-section { padding: 60px 20px; }
+    .section-title { font-size: 28px; }
+}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-subtitle">The East African Collection</div>
+        <h1 class="hero-title">Exclusive Properties for the Extraordinary</h1>
+        <form action="/search" method="GET" class="search-bar">
+            <input type="text" name="q" placeholder="Search Nairobi, Coastal Estates, or Property IDs...">
+            <button type="submit" class="btn-primary" style="padding: 16px;">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-number">{{ total_listings }}</div>
+            <div class="stat-label">Exclusive Listings</div>
+        </div>
+        <div>
+            <div class="stat-number">45</div>
+            <div class="stat-label">Expert Agents</div>
+        </div>
+        <div>
+            <div class="stat-number">12</div>
+            <div class="stat-label">Cities Covered</div>
+        </div>
+        <div>
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Client Satisfaction</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <div class="section-subtitle">Curated Selection</div>
+        <h2 class="section-title">Featured Properties</h2>
+    </div>
+    
+    <div class="properties-grid">
+        {% for house in houses %}
+        <a href="/property/{{ house[0] }}" class="property-card">
+            <div class="property-img-wrapper">
+                <img src="{{ house[3] }}" alt="{{ house[1] }}" class="property-img">
+            </div>
+            <div class="property-meta">
+                <span class="property-type">{{ house[4] }}</span>
+                <span class="property-price">${{ "{:,}".format(house[2]|float) if house[2].replace('.','',1).isdigit() else house[2] }}</span>
+            </div>
+            <h3 class="property-name">{{ house[1] }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 60px;">
+        <a href="/search" class="btn-outline">View Entire Portfolio</a>
+    </div>
+</section>
+
+<section class="section" style="background: var(--color-grey-light);">
+    <div class="section-header">
+        <div class="section-subtitle">Lifestyle</div>
+        <h2 class="section-title">Browse by Category</h2>
+    </div>
+    
+    <div class="categories-grid">
+        <a href="/search?type=Villa" class="category-card">
+            <h3 class="cat-title">Villas</h3>
+        </a>
+        <a href="/search?type=Mansion" class="category-card">
+            <h3 class="cat-title">Mansions</h3>
+        </a>
+        <a href="/search?type=Penthouse" class="category-card">
+            <h3 class="cat-title">Penthouses</h3>
+        </a>
+        <a href="/search?type=Beachfront" class="category-card">
+            <h3 class="cat-title">Beachfront</h3>
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <div class="section-subtitle">The Experience</div>
+        <h2 class="section-title">How It Works</h2>
+    </div>
+    
+    <div class="process-grid">
+        <div>
+            <div class="process-num">01.</div>
+            <h3 class="process-step">Curated Browse</h3>
+            <p class="process-desc">Explore our hand-picked portfolio of Kenya's most prestigious real estate offerings, from Nairobi to the warm Indian Ocean coast.</p>
+        </div>
+        <div>
+            <div class="process-num">02.</div>
+            <h3 class="process-step">Private Viewing</h3>
+            <p class="process-desc">Schedule a highly anticipated, discreet showing with our premier agents. We respect your schedule and privacy above all.</p>
+        </div>
+        <div>
+            <div class="process-num">03.</div>
+            <h3 class="process-step">Acquisition</h3>
+            <p class="process-desc">Seamless legal, financial, and negotiation services to bring the keys of your dream property safely into your hands.</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials-section">
+    <div class="section-header">
+        <div class="section-subtitle">Clientele</div>
+        <h2 class="section-title" style="color: var(--color-white);">Testimonials</h2>
+    </div>
+    <div class="test-grid">
+        <div class="test-card">
+            <div class="test-quote">"Luxury Abodes secured our Muthaiga estate with utmost discretion. Their portfolio is indisputably the finest in East Africa."</div>
+            <div class="test-author">W. Kama | Nairobi</div>
+        </div>
+        <div class="test-card">
+            <div class="test-quote">"Finding a beachfront property in Diani that met our exact architectural standards was impossible until we contacted this agency."</div>
+            <div class="test-author">J. Andersson | Stockholm</div>
+        </div>
+        <div class="test-card">
+            <div class="test-quote">"From initial viewing of the Westlands penthouse to the final paperwork, the service was nothing short of perfection."</div>
+            <div class="test-author">A. Mutua | London</div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2 class="section-title">Join the Insider List</h2>
+    <p style="color: var(--color-grey-dark); max-width: 500px; margin: 0 auto;">Receive exclusive off-market listings and East African luxury estate reports directly to your inbox.</p>
+    <form class="newsletter-form">
+        <input type="email" placeholder="Your Email Address" required>
+        <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+.about-hero {
+    height: 60vh;
+    background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.about-hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.about-text {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+.team-member {
+    text-align: center;
+}
+.team-member img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.stats-band {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 40px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .stats-band { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .stats-band { grid-template-columns: 1fr; padding: 60px 20px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .about-hero { height: auto; padding: 100px 0; }
+    .about-title { font-size: 32px; }
+    .about-content { padding: 0 20px; margin: 60px auto; }
+}
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <div style="position: relative; z-index: 10; padding: 0 80px; color: var(--color-white);">
+        <h1 style="font-size: 56px; color: var(--color-white); margin-bottom: 15px;">Setting the Standard in East Africa</h1>
+        <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--color-taupe);">Our Heritage & Vision</div>
+    </div>
+</div>
+
+<div class="about-content">
+    <h2 class="about-title">A Legacy of Excellence</h2>
+    <p class="about-text" style="font-size: 20px; font-family: var(--font-serif); font-style: italic; margin-bottom: 30px;">"To connect the world's most discerning individuals with Kenya's most extraordinary properties."</p>
+    <p class="about-text">Founded in Nairobi in 2012, Luxury Abodes has redefined the premier real estate market across East Africa. From the historic estates of Muthaiga to the modernist hideaways in Karen and the exclusive beachfronts of Diani, our portfolio represents the absolute pinnacle of architectural brilliance and elite living.</p>
+</div>
+
+<div class="stats-band">
+    <div>
+        <div style="font-family: var(--font-serif); font-size: 48px; color: var(--color-taupe); margin-bottom: 10px;">$2B+</div>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px;">Sales Volume</div>
+    </div>
+    <div>
+        <div style="font-family: var(--font-serif); font-size: 48px; color: var(--color-taupe); margin-bottom: 10px;">12</div>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px;">Years established</div>
+    </div>
+    <div>
+        <div style="font-family: var(--font-serif); font-size: 48px; color: var(--color-taupe); margin-bottom: 10px;">50+</div>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px;">Global Partners</div>
+    </div>
+    <div>
+        <div style="font-family: var(--font-serif); font-size: 48px; color: var(--color-taupe); margin-bottom: 10px;">4</div>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px;">Regional Hubs</div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 100px;">
+    <h2 class="about-title">Executive Board</h2>
+</div>
+<div class="team-grid">
+    <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CEO">
+        <h3 style="font-family: var(--font-serif); font-size: 24px; margin-bottom: 5px;">David Ochieng</h3>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-taupe);">Founder & CEO</div>
+    </div>
+    <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Director">
+        <h3 style="font-family: var(--font-serif); font-size: 24px; margin-bottom: 5px;">Sarah Mwangi</h3>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-taupe);">Managing Director</div>
+    </div>
+    <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Partner">
+        <h3 style="font-family: var(--font-serif); font-size: 24px; margin-bottom: 5px;">Ali Hassan</h3>
+        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-taupe);">Head of Coastal Estates</div>
+    </div>
+</div>
+
+<div style="background: var(--color-grey-light); padding: 100px 40px; text-align: center;">
+    <h2 style="font-family: var(--font-serif); font-size: 36px; margin-bottom: 30px;">Ready to find your sanctuary?</h2>
+    <a href="/search" class="btn-primary">Browse The Collection</a>
+</div>
+{% endblock %}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Luxury Abodes | Premier Real Estate{% endblock %}</title>
+    
+    <!-- Ultra-Luxury Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* High-End Minimalist Palette */
+            --color-white: #ffffff;
+            --color-black: #111111;
+            --color-grey-light: #f5f5f5;
+            --color-grey-mid: #e0e0e0;
+            --color-grey-dark: #666666;
+            --color-taupe: #bfae99; /* Subtle warm gold/taupe accent */
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-black);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Nav */
+        header {
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-grey-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--color-black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-black);
+            text-decoration: none;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-taupe);
+        }
+
+        .nav-btn {
+            border: 1px solid var(--color-black);
+            padding: 10px 24px;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            color: var(--color-black);
+            line-height: 1.2;
+        }
+
+        /* Primary Button */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 36px;
+            border: 1px solid var(--color-black);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-taupe);
+            border-color: var(--color-taupe);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--color-black);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 36px;
+            border: 1px solid var(--color-black);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+
+        /* Form Inputs */
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 0;
+            border: none;
+            border-bottom: 1px solid var(--color-grey-mid);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            color: var(--color-black);
+            background: transparent;
+            transition: var(--transition);
+            border-radius: 0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: var(--color-black);
+        }
+        
+        label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-grey-dark);
+            margin-bottom: 5px;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+        }
+
+        /* Alerts */
+        .alerts {
+            padding: 20px 60px;
+        }
+        .alert {
+            padding: 16px 20px;
+            font-size: 13px;
+            background: var(--color-grey-light);
+            border-left: 2px solid var(--color-black);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .alert-error {
+            border-left-color: #8b0000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: #999;
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: var(--color-taupe);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 20px; gap: 20px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .alerts { padding: 20px; }
+            footer { padding: 60px 20px 40px; }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="brand-logo">Luxury Abodes.</a>
+        <nav>
+            <a href="/search">Properties</a>
+            <a href="/about">Our Story</a>
+            <a href="/contact">Contact</a>
+            {% if session.get('username') %}
+            <a href="/profile">Portfolio</a>
+            <a href="/logout">Sign Out</a>
+            {% else %}
+            <a href="/login" class="nav-btn">Sign In</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">Luxury Abodes.</div>
+                <p class="footer-desc">Curating East Africa's most prestigious real estate. From minimalist modernist villas in Karen to sweeping penthouses in Westlands.</p>
+            </div>
+            <div>
+                <div class="footer-title">Portfolio</div>
+                <ul class="footer-links">
+                    <li><a href="/search?type=Mansion">Mansions</a></li>
+                    <li><a href="/search?type=Villa">Villas</a></li>
+                    <li><a href="/search?type=Penthouse">Penthouses</a></li>
+                    <li><a href="/search?type=Beachfront">Beachfront</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="#">Our Agents</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-title">Connect</div>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Luxury Abodes Ltd. All rights reserved. Registered in Nairobi, Kenya.
+        </div>
+    </footer>
+
+</body>
+</html>

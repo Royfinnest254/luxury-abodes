@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+.auth-hero {
+    padding: 80px 60px;
+    background: var(--color-grey-light);
+    border-bottom: 1px solid var(--color-grey-mid);
+    text-align: center;
+}
+
+.auth-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 60px;
+    border: 1px solid var(--color-grey-mid);
+}
+
+.auth-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-taupe);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.auth-links {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-links a {
+    color: var(--color-taupe);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-links a:hover {
+    color: var(--color-black);
+}
+{% endblock %}
+
+{% block content %}
+<div class="auth-hero">
+    <h1 style="font-size: 42px;">Agents & Partners</h1>
+</div>
+
+<div class="auth-container">
+    <h2 class="auth-title">Sign In</h2>
+    <div class="auth-subtitle">Secure Access Portal</div>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Identification</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Passcode</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Authenticate</button>
+    </form>
+    
+    <div class="auth-links">
+        <a href="/register">Apply for Agent Access</a>
+    </div>
+</div>
+{% endblock %}
